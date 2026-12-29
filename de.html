@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUEKI — Toward a Decentralized Architecture for Renewable Security in Bitcoin</title>
+<meta name="description" content="Wie kann Bitcoin auch seine eigene Sicherheit erneuern, ohne einer dritten Instanz vertrauen zu müssen?">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--text:#1b201d;--ink:#1b201d;--paper:#fbfaf7;--line:#c9cac3;--muted:#525853;--orange:#d94814;--serif:'Times New Roman',Times,'Liberation Serif',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.75rem;background:var(--paper)}
+body{color:var(--text);margin:0;font:1rem/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#ffdfca;color:#151c18}
+a{color:inherit;text-underline-offset:.36em}
+a:focus-visible{outline:2px solid #bd3b00;outline-offset:6px}
+.shell{width:min(86%,75rem);margin-inline:auto}
+header,footer,.brand,nav,.languages,.actions,.primary,.secondary,.kicker,.steps,.steps div{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:5.7rem;border-bottom:1px solid var(--line);gap:1.3rem}
+a.brand{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.155em;font-size:1.31rem;line-height:1;text-decoration:none;}
+nav,.languages{font-size:.92rem;font-weight:500;line-height:1.4}
+nav{gap:clamp(1.6rem,3vw,3rem)}
+nav a,footer a{text-decoration:none}
+.languages{gap:1.15rem;position:relative;padding-left:clamp(1.6rem,3vw,3rem);font-size:.84rem;letter-spacing:.04em}
+.languages:before{content:'';position:absolute;inset:calc(50% - .61rem) auto auto 0;height:1.22rem;width:1px;background:var(--line)}
+.languages a{padding:.75rem 0;color:var(--muted)}
+.languages [aria-current]{color:var(--ink);font-weight:bold;position:relative}
+.languages [aria-current]:after{position:absolute;bottom:.41rem;height:2px;width:100%;left:0;background:var(--orange);content:''}
+main{display:block}
+.hero{padding-block:clamp(3.2rem,4.7vw,5.6rem);display:grid;grid-template-columns:53fr 47fr;align-items:center}
+.kicker,.meta{font:normal .83rem/1.5 var(--mono);letter-spacing:.065em}
+.kicker{gap:.85rem;text-transform:uppercase;flex-wrap:wrap}
+.kicker:before{content:'';height:2px;width:2.4rem;background:var(--orange)}
+.kicker i{font-style:normal;color:var(--muted)}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.7rem,4.93vw,4.3rem);letter-spacing:-.043em;line-height:1.025;margin:1.5rem 0 1.6rem}
+h1 span{display:block}
+h1 em{font-weight:400}
+.lead{font:1.1875rem/1.5 Arial,Helvetica,sans-serif;letter-spacing:-.014em;max-width:26rem;color:#414744;text-wrap:pretty}
+.actions{gap:1.7rem;flex-wrap:wrap;margin-top:2rem}
+.primary,.secondary{font-size:.95rem;min-height:3.26rem;font-weight:500;gap:.6rem;letter-spacing:-.006em;text-decoration:none;justify-content:center}
+.primary{border-radius:4px;padding:.9rem 1.32rem;background:var(--ink);color:#fff;transition:background .16s}
+.secondary span{border-bottom:1px solid #807e75}
+.orbit{display:block;width:99%;height:auto;margin-left:auto}
+.row{border-top:1px solid var(--line);padding-block:3.5rem;display:grid;grid-template-columns:30% minmax(0,1fr);align-items:baseline;gap:3%}
+h2{font-size:clamp(2rem,3vw,2.7rem);line-height:1.1;letter-spacing:-.035em}
+.prose{max-width:46rem;line-height:1.65;font-size:1.125rem;color:#303632;text-wrap:pretty}
+.prose p+p{margin-top:1.1rem}
+.prose .quote{font:italic 1.75rem/1.32 var(--serif);color:var(--ink);letter-spacing:-.015em}
+small{display:block;margin-top:.85rem;font:normal .82rem/1.6 var(--mono);color:var(--muted)}
+.steps{margin:0 0 2.25rem;justify-content:space-between;align-items:stretch}
+.steps div{flex:1;align-items:flex-start;flex-direction:column;position:relative}
+.steps div:last-child{flex:.75}
+.steps div:not(:last-child):before{content:'';position:absolute;height:1px;left:2.9rem;top:1.32rem;width:calc(100% - 3.3rem);background:var(--line)}
+.steps b{font:1.25rem/1 var(--serif);border:1px solid #797b75;display:grid;place-items:center;width:2.65rem;aspect-ratio:1;border-radius:50%;color:var(--ink);margin-bottom:.75rem}
+.steps div:last-child b{background:#c74110;border-color:#c74110;color:white}
+.steps strong{font:500 1rem/1.3 Arial,Helvetica,sans-serif}
+.steps span{font:.83rem/1.5 var(--mono);color:var(--muted);margin-top:.25rem}
+footer{padding:1.7rem 0 2rem;border-top:1px solid var(--line);gap:1rem;flex-wrap:wrap}
+footer a.brand{font-size:.94rem;}
+footer .meta{letter-spacing:.025em;margin-left:auto}
+@media(hover:hover){nav a:hover,footer a:hover,.secondary:hover{color:#ae3308}.secondary:hover span{border-color:currentColor}.primary:hover{background:#af340a}}
+@media(max-width:1150px){.shell{width:89%}h1{font-size:5.1vw}.lead{font-size:1.1rem}.prose{font-size:1.06rem}.row{grid-template-columns:26% minmax(0,1fr)}}
+@media(max-width:930px){.hero{grid-template-columns:55fr 45fr}h1{font-size:5.25vw}.actions{gap:1.15rem}.primary,.secondary{font-size:.9rem}.primary{padding:.8rem .92rem}.row{grid-template-columns:1fr;gap:1.8rem;padding:2.5rem 0}.prose{max-width:100%}}
+@media(max-width:800px){.shell{width:min(88%,37rem)}header{height:4.7rem}.hero{grid-template-columns:minmax(0,1fr);padding-block:3.2rem 2.8rem;gap:2.35rem}
+h1{font-size:clamp(2.25rem,8.94vw,3.8rem);line-height:1.055;margin:1.25rem 0}
+.lead{max-width:31rem}.orbit{width:min(89%,24rem);margin:auto}
+nav{gap:1.3rem}.languages{gap:1rem;padding-left:1.4rem}.actions{margin-top:1.6rem}.kicker{font-size:.77rem}
+}
+@media(max-width:610px){nav>a{display:none}.languages{padding-left:0}.languages:before{display:none}a.brand{font-size:1.12rem}
+.hero{padding-top:2.5rem}.actions{gap:1.2rem}.primary,.secondary{font-size:.885rem;min-height:3.1rem;gap:.45rem}
+.prose .quote{font-size:1.5rem}.lead,.prose{font-size:1.04rem}.row{gap:1.25rem}.steps{margin:.35rem 0 1.75rem}.steps strong{font-size:.9rem}.steps span{font-size:.75rem}.steps div:last-child{flex:.85}
+footer .meta{font-size:.75rem}footer a.brand{font-size:.82rem}}
+@media(max-width:399px){.actions{gap:.85rem}.primary{padding:.7rem}.primary,.secondary{font-size:.845rem}.actions svg{width:16px}
+h1{font-size:8.9vw}.steps strong{font-size:.85rem}footer .meta{letter-spacing:0}}
+@media(max-width:360px){.actions{display:grid;gap:.2rem}.primary,.secondary{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:white}.shell{width:100%}header nav,.actions,footer{display:none}.hero{padding-block:1.1rem;grid-template-columns:60% 40%}h1{font-size:28pt}.row{display:block;padding-block:1.5rem;break-inside:avoid}.prose{font-size:11pt}h2{font-size:20pt;margin-bottom:1rem}}
+</style>
+</head>
+<body id="top">
+<div class="shell">
+<header>
+<a class="brand" href="#top" aria-label="FUEKI">FUEKI</a>
+<nav aria-label="Navigation">
+<a href="#abstract">Kurzfassung</a>
+<a href="#experiment">Versuch</a>
+<a href="#question">Offene Frage</a>
+<div class="languages"><a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="de.html" lang="de" hreflang="de" aria-label="Deutsch" aria-current="page">DE</a></div>
+</nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="paper-title">
+<div class="copy">
+<p class="kicker"><span>Whitepaper</span><i>v13.8</i></p>
+<h1 id="paper-title" lang="en"><span>Toward a Decentralized</span> <span>Architecture for</span> <span><em>Renewable Security</em></span> <span>in Bitcoin</span></h1>
+<p class="lead">Wie kann Bitcoin auch seine eigene Sicherheit erneuern, ohne einer dritten Instanz vertrauen zu müssen?</p>
+<div class="actions">
+<a class="primary" href="fueki.pdf" hreflang="en" type="application/pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6C8.5 4 5 4 2 4.7v14c3-.8 6.5-.8 10 1.3 3.5-2.1 7-2.1 10-1.3v-14C19 4 15.5 4 12 6Zm0 0v14"/></svg>Whitepaper lesen</a>
+<a class="secondary" href="fueki.pdf" type="application/pdf" download="fueki.pdf" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>PDF speichern</span></a>
+</div>
+<small>PDF · 11 Seiten · Englisch</small>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" class="orbit" viewBox="-270 -270 540 540" fill="none"><circle r="243" stroke="#bdbab1" stroke-width=".8" stroke-dasharray="1 6.3"/><path d="M248.0 0.0L258.0 0.0" stroke="#8f8e84" stroke-width="1.3"/><path d="M250.5 16.4L253.5 16.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M248.9 32.8L251.8 33.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M246.2 49.0L249.1 49.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M239.5 64.2L245.3 65.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M237.7 80.7L240.5 81.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M231.9 96.1L234.7 97.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M225.1 111.0L227.8 112.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M214.8 124.0L220.0 127.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M208.7 139.4L211.2 141.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M199.1 152.8L201.5 154.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M188.7 165.5L191.0 167.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M175.4 175.4L182.4 182.4" stroke="#8f8e84" stroke-width="1.3"/><path d="M165.5 188.7L167.5 191.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M152.8 199.1L154.6 201.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M139.4 208.7L141.1 211.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M124.0 214.8L127.0 220.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M111.0 225.1L112.3 227.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M96.1 231.9L97.2 234.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M80.7 237.7L81.6 240.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M64.2 239.5L65.7 245.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M49.0 246.2L49.6 249.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M32.8 248.9L33.2 251.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M16.4 250.5L16.6 253.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M0.0 248.0L0.0 258.0" stroke="#8f8e84" stroke-width="1.3"/><path d="M-16.4 250.5L-16.6 253.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-32.8 248.9L-33.2 251.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M-49.0 246.2L-49.6 249.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M-64.2 239.5L-65.7 245.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M-80.7 237.7L-81.6 240.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-96.1 231.9L-97.2 234.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M-111.0 225.1L-112.3 227.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M-124.0 214.8L-127.0 220.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-139.4 208.7L-141.1 211.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-152.8 199.1L-154.6 201.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-165.5 188.7L-167.5 191.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-175.4 175.4L-182.4 182.4" stroke="#8f8e84" stroke-width="1.3"/><path d="M-188.7 165.5L-191.0 167.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-199.1 152.8L-201.5 154.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-208.7 139.4L-211.2 141.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M-214.8 124.0L-220.0 127.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-225.1 111.0L-227.8 112.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M-231.9 96.1L-234.7 97.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-237.7 80.7L-240.5 81.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-239.5 64.2L-245.3 65.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M-246.2 49.0L-249.1 49.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-248.9 32.8L-251.8 33.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-250.5 16.4L-253.5 16.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-248.0 0.0L-258.0 0.0" stroke="#8f8e84" stroke-width="1.3"/><path d="M-250.5 -16.4L-253.5 -16.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-248.9 -32.8L-251.8 -33.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-246.2 -49.0L-249.1 -49.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-239.5 -64.2L-245.3 -65.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M-237.7 -80.7L-240.5 -81.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-231.9 -96.1L-234.7 -97.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-225.1 -111.0L-227.8 -112.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M-214.8 -124.0L-220.0 -127.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-208.7 -139.4L-211.2 -141.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M-199.1 -152.8L-201.5 -154.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M-188.7 -165.5L-191.0 -167.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-175.4 -175.4L-182.4 -182.4" stroke="#8f8e84" stroke-width="1.3"/><path d="M-165.5 -188.7L-167.5 -191.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-152.8 -199.1L-154.6 -201.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-139.4 -208.7L-141.1 -211.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M-124.0 -214.8L-127.0 -220.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M-111.0 -225.1L-112.3 -227.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M-96.1 -231.9L-97.2 -234.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M-80.7 -237.7L-81.6 -240.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-64.2 -239.5L-65.7 -245.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M-49.0 -246.2L-49.6 -249.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M-32.8 -248.9L-33.2 -251.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M-16.4 -250.5L-16.6 -253.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M-0.0 -248.0L-0.0 -258.0" stroke="#8f8e84" stroke-width="1.3"/><path d="M16.4 -250.5L16.6 -253.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M32.8 -248.9L33.2 -251.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M49.0 -246.2L49.6 -249.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M64.2 -239.5L65.7 -245.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M80.7 -237.7L81.6 -240.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M96.1 -231.9L97.2 -234.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M111.0 -225.1L112.3 -227.8" stroke="#8f8e84" stroke-width="0.7"/><path d="M124.0 -214.8L127.0 -220.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M139.4 -208.7L141.1 -211.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M152.8 -199.1L154.6 -201.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M165.5 -188.7L167.5 -191.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M175.4 -175.4L182.4 -182.4" stroke="#8f8e84" stroke-width="1.3"/><path d="M188.7 -165.5L191.0 -167.5" stroke="#8f8e84" stroke-width="0.7"/><path d="M199.1 -152.8L201.5 -154.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M208.7 -139.4L211.2 -141.1" stroke="#8f8e84" stroke-width="0.7"/><path d="M214.8 -124.0L220.0 -127.0" stroke="#8f8e84" stroke-width="0.7"/><path d="M225.1 -111.0L227.8 -112.3" stroke="#8f8e84" stroke-width="0.7"/><path d="M231.9 -96.1L234.7 -97.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M237.7 -80.7L240.5 -81.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M239.5 -64.2L245.3 -65.7" stroke="#8f8e84" stroke-width="0.7"/><path d="M246.2 -49.0L249.1 -49.6" stroke="#8f8e84" stroke-width="0.7"/><path d="M248.9 -32.8L251.8 -33.2" stroke="#8f8e84" stroke-width="0.7"/><path d="M250.5 -16.4L253.5 -16.6" stroke="#8f8e84" stroke-width="0.7"/><defs><g id="fueki-orbit"><g transform="rotate(0.000)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(8.571)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(17.143)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(25.714)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(34.286)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(42.857)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(51.429)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(60.000)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(68.571)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(77.143)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(85.714)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(94.286)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(102.857)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(111.429)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(120.000)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(128.571)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(137.143)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(145.714)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(154.286)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(162.857)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g><g transform="rotate(171.429)"><ellipse rx="230.00" ry="84.00"/><ellipse rx="226.60" ry="85.78"/><ellipse rx="223.20" ry="87.56"/><ellipse rx="219.80" ry="89.34"/></g></g></defs><use xlink:href="#fueki-orbit" fill="#0b0d0e"/><use xlink:href="#fueki-orbit" fill="none" stroke="#fbfaf7" stroke-width=".83" opacity=".92"/><circle r="68" stroke="#d4d1c9" stroke-width="0.85" stroke-dasharray="1 4"/><circle r="53" fill="white"/><path fill="#df4c17" fill-rule="evenodd" transform="rotate(13)" d="M-23-23h10V-34h5.3v11H-3V-34h5.3v11C13-22 19-19 19-11C19-5 15-2 12.5-1C20 0 23 5 22 12C20.8 20 15.6 23 2.3 23V34H-3V23h-4.7v11H-13V23h-10l1-6h4c1.5 0 2.5-.5 2.5-2.5v-29q0-2.5-3-2.5H-23ZM-5.8-17v13C1-4 9-4.6 9-10.5q0-7-14.8-6.5ZM-5.8 2v15q17 .8 17-7.5T-5.8 2Z"/></svg>
+</section>
+<section class="row" id="abstract">
+<h2>Kurzfassung</h2><div class="prose"><p>Ein Geldsystem kann sämtliche Technologien überdauern, die zu seinem Schutz entwickelt wurden. Mit FUEKI schlagen wir vor, die Fähigkeit zur Erneuerung in Bitcoin selbst zu verankern. Die vereinbarten Verfügungsrechte müssen auch dann erhalten bleiben, wenn der Besitzer jahrzehntelang abwesend ist.</p>
+<p>Die Teilnehmer vereinbaren die Bedingungen eines Wechsels, bevor sein Zeitpunkt feststeht. Im Modell kann eine gewöhnliche Zahlung die letzte Abhängigkeit von einem Verfahren beseitigen und zugleich den nächsten Wechsel vorbereiten. Jeder Vollknoten soll selbstständig prüfen, ob die Bedingungen erfüllt sind, und den vereinbarten Wechsel vollziehen.</p>
+</div>
+</section>
+<section class="row" id="experiment">
+<h2>Zwei Wechsel, eine Zahlung</h2>
+<div class="prose">
+<div class="steps" aria-label="Geltendes Verfahren im Versuch"><div><b>A</b><strong>Empfang</strong><span>Block 0</span></div><div><b>B</b><strong>Erster Wechsel</strong><span>Block 6</span></div><div><b>C</b><strong>Zweiter Wechsel</strong><span>Block 12</span></div></div>
+<p class="quote">Ein Bitcoin, der seit hundert Jahren ruht, sollte von hundert Jahren Sicherheitsforschung profitieren können.</p>
+<p>In einem separaten Versuch erzeugte die Wallet beim Empfang drei Schlüsselpaare. Sie blieb über zwei vorbereitete Wechsel hinweg offline. Erst danach wählte der Besitzer den Empfänger und unterschrieb die Zahlung mit Schlüssel C. Der Knoten akzeptierte die Zahlung. Eine Unterschrift mit Schlüssel A allein genügte jetzt nicht mehr.</p>
+<p>Beide Versuche fanden außerhalb von Bitcoin statt. Alle Verfahren waren vorab bekannt. Wir setzten voraus, dass jeder vorbereitete Weg die vereinbarten Verfügungsrechte wahrt. Ob Bitcoin dadurch sicherer wird oder schneller wechseln kann, bleibt offen.</p>
+</div>
+</section>
+<section class="row" id="question">
+<h2>Offene Frage</h2>
+<div class="prose"><p class="quote">Wie viel vom nächsten Wechsel lässt sich vorbereiten, bevor wir den Nachfolger kennen?</p>
+<p>Der Prototyp zeigt nur vorbereitete Wechsel. Wie Bitcoin das Guthaben mit einem erst Jahre später entwickelten Verfahren schützen kann, bleibt offen. Auch dieses Verfahren müsste sich eines Tages ersetzen lassen.</p>
+<p>Jede Generation soll der nächsten dieselbe Freiheit zur Erneuerung hinterlassen.</p>
+</div>
+</section>
+</main>
+<footer><a href="#top" class="brand">FUEKI</a>
+<a href="fueki.pdf" hreflang="en" class="meta">Whitepaper 13.8 · PDF</a></footer>
+</div>
+</body></html>
